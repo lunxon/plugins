@@ -1,0 +1,18 @@
+{
+  "name": "lunxon",
+  "owner": {
+    "name": "lunxon"
+  },
+  "metadata": {
+    "description": "Private Claude Code plugins for the lunxon crew."
+  },
+  "plugins": [
+    {
+      "name": "pstack",
+      "source": "./plugins/pstack",
+      "description": "Rigorous agent workflows for Claude Code: lun-mode, playbooks, subagent panels, TDD, verification and engineering principles.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "pstack",
+  "version": "1.0.0",
+  "description": "Rigorous agent workflows for Claude Code: a working style (lun-mode), playbooks for features, bugs, perf and shipping, parallel subagent panels, TDD, formal verification and 24 engineering principles.",
+  "homepage": "https://github.com/lunxon/pstack",
+  "repository": "https://github.com/lunxon/pstack",
+  "license": "MIT",
+  "keywords": ["workflow", "playbooks", "subagents", "principles", "tdd", "verification", "writing"]
+}
