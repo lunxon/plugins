@@ -1,0 +1,26 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Repo checks
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node scripts/validate.mjs --base "origin/${{ github.base_ref }}"
+          else
+            node scripts/validate.mjs
+          fi
+      - name: Claude Code plugin validator
+        run: npx -y @anthropic-ai/claude-code plugin validate .
