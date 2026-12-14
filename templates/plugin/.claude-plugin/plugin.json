@@ -1,0 +1,10 @@
+{
+  "name": "{{name}}",
+  "version": "0.1.0",
+  "description": "{{description}}",
+  "homepage": "https://github.com/lunxon/plugins/tree/main/plugins/{{name}}",
+  "repository": "https://github.com/lunxon/plugins",
+  "author": { "name": "lunxon" },
+  "license": "MIT",
+  "keywords": []
+}
