@@ -1,8 +1,8 @@
-# pstack для Claude Code
+# lunstack для Claude Code
 
 [English](README.md) · **Русский**
 
-Строгие агентные воркфлоу для Claude Code. pstack заставляет Claude работать как аккуратный senior-инженер: сначала разобраться, потом спроектировать, проверить каждое утверждение на реальном коде и запускать параллельных сабагентов только там, где это окупается.
+Строгие агентные воркфлоу для Claude Code. lunstack заставляет Claude работать как аккуратный senior-инженер: сначала разобраться, потом спроектировать, проверить каждое утверждение на реальном коде и запускать параллельных сабагентов только там, где это окупается.
 
 Это один плагин: 59 скиллов-команд, 2 сабагента и короткий гайд.
 
@@ -22,8 +22,8 @@
 В Claude Code:
 
 ```
-/plugin marketplace add lunxon/pstack
-/plugin install pstack@lunxon
+/plugin marketplace add lunxon/plugins
+/plugin install lunstack@lunxon
 ```
 
 Перезапусти Claude Code. Набери `/`: должны появиться `/lun-mode`, `/how`, `/arena` и остальные.
@@ -31,19 +31,19 @@
 Или из терминала:
 
 ```powershell
-claude plugin marketplace add lunxon/pstack
-claude plugin install pstack@lunxon
+claude plugin marketplace add lunxon/plugins
+claude plugin install lunstack@lunxon
 ```
 
 **Обновление:** `/plugin marketplace update lunxon`, затем перезапуск. Чтобы обновления приходили сами, задай переменную окружения `GITHUB_TOKEN`: репозиторий приватный.
 
-**Удаление:** `/plugin uninstall pstack@lunxon`.
+**Удаление:** `/plugin uninstall lunstack@lunxon`.
 
-> Если у тебя уже есть скилл с таким же именем (например, другой `/tdd`), вызывай с префиксом: `/pstack:tdd`.
+> Если у тебя уже есть скилл с таким же именем (например, другой `/tdd`), вызывай с префиксом: `/lunstack:tdd`.
 
 ## Быстрый старт
 
-1. **Необязательно:** запусти `/setup-pstack`. Он спросит бюджет (large, medium или small) и запишет `~/.claude/rules/pstack-models.md` с моделью и effort для каждой роли. Можно пропустить, тогда работают дефолты.
+1. **Необязательно:** запусти `/setup-lunstack`. Он спросит бюджет (large, medium или small) и запишет `~/.claude/rules/lunstack-models.md` с моделью и effort для каждой роли. Можно пропустить, тогда работают дефолты.
 2. Дай реальную задачу через `/lun-mode`: цель и проверку, которая может пройти или упасть.
 
    ```
@@ -54,10 +54,10 @@ claude plugin install pstack@lunxon
 
 ## Как это работает
 
-- **Скиллы запускаются только по команде.** Все скиллы, кроме `/setup-pstack`, скрыты от автозапуска (`disable-model-invocation`). pstack не перехватывает чат сам и почти не тратит контекст, пока ты не наберёшь команду.
+- **Скиллы запускаются только по команде.** Все скиллы, кроме `/setup-lunstack`, скрыты от автозапуска (`disable-model-invocation`). lunstack не перехватывает чат сам и почти не тратит контекст, пока ты не наберёшь команду.
 - **Скиллы вызывают друг друга.** `/lun-mode` выбирает плейбук, плейбук вызывает `/architect`, `/tdd` или `/interrogate`, а те применяют `principle-*`. Маленький SessionStart-хук говорит Claude, где лежит плагин, чтобы он мог открыть один скилл из другого.
 - **Тяжёлую работу делают сабагенты.** `lun-agent` — делегат, которого `/lun-mode` запускает на шаги с кодом. Сначала он читает правила lun-mode. `comment-sicko` — охотник за комментариями для `/no-comments`. Панели (`/arena`, `/swarm`, `/interrogate`) запускают каждого воркера в отдельном git worktree, поэтому воркеры не перетирают работу друг друга.
-- **Модели по ролям.** У каждой роли (feature, bug-fix, arena runners, swarm workers и так далее) есть дефолт, например `opus xhigh` или `opus high`. `/setup-pstack` переопределяет их в `~/.claude/rules/pstack-models.md`. `inherit-parent` значит «модель текущего чата».
+- **Модели по ролям.** У каждой роли (feature, bug-fix, arena runners, swarm workers и так далее) есть дефолт, например `opus xhigh` или `opus high`. `/setup-lunstack` переопределяет их в `~/.claude/rules/lunstack-models.md`. `inherit-parent` значит «модель текущего чата».
 - **Доказательство, а не ощущения.** Плейбуки заканчиваются проверкой на реальном артефакте: запустить фичу, прочитать значение, посмотреть дифф. «Компилируется» не считается.
 
 ## Команды
@@ -66,9 +66,9 @@ claude plugin install pstack@lunxon
 
 | Команда | Что делает |
 | --- | --- |
-| `/lun-mode` | Работа в стиле pstack: подбирает плейбук, планирует, делегирует сабагентам и проверяет результат. Для любой нетривиальной задачи. |
-| `/lun-help` | Подсказывает, какой скилл, плейбук или принцип нужен, и как настроить pstack. |
-| `/setup-pstack` | Выбор бюджета и модели для каждой роли. Пишет `~/.claude/rules/pstack-models.md`. |
+| `/lun-mode` | Работа в стиле lunstack: подбирает плейбук, планирует, делегирует сабагентам и проверяет результат. Для любой нетривиальной задачи. |
+| `/lun-help` | Подсказывает, какой скилл, плейбук или принцип нужен, и как настроить lunstack. |
+| `/setup-lunstack` | Выбор бюджета и модели для каждой роли. Пишет `~/.claude/rules/lunstack-models.md`. |
 | `/figure-it-out` | Сам строит проверяемый плейбук, когда готовый не подходит: большие миграции, многосоставные изменения, работа без присмотра. |
 
 ### Понять код и контекст
@@ -188,13 +188,13 @@ claude plugin install pstack@lunxon
 
 ## Гайд
 
-Подробный разбор лежит в [`plugins/pstack/docs/guide`](plugins/pstack/docs/guide/README.md) (на английском): настройка, lun-mode, понимание кода, дизайн, разработка, проверка и шиппинг, ночные прогоны, принципы, кастомизация и рецепты.
+Подробный разбор лежит в [`plugins/lunstack/docs/guide`](plugins/lunstack/docs/guide/README.md) (на английском): настройка, lun-mode, понимание кода, дизайн, разработка, проверка и шиппинг, ночные прогоны, принципы, кастомизация и рецепты.
 
 ## Структура репозитория
 
 ```
 .claude-plugin/marketplace.json   маркетплейс "lunxon"
-plugins/pstack/
+plugins/lunstack/
   .claude-plugin/plugin.json      манифест плагина (имя, версия)
   skills/<name>/SKILL.md          59 скиллов; у некоторых есть references/, playbooks/, scripts/
   agents/                         lun-agent, comment-sicko
@@ -202,12 +202,12 @@ plugins/pstack/
   docs/guide/                     гайд
 ```
 
-## Как менять pstack
+## Как менять lunstack
 
-1. Правь или добавляй `plugins/pstack/skills/<name>/SKILL.md`. Во frontmatter нужны `name` (совпадает с именем папки) и `description`. Оставляй `disable-model-invocation: true`, если скилл не должен срабатывать сам.
-2. Подними `version` в `plugins/pstack/.claude-plugin/plugin.json` и `.claude-plugin/marketplace.json`, иначе установленные копии не обновятся.
+1. Правь или добавляй `plugins/lunstack/skills/<name>/SKILL.md`. Во frontmatter нужны `name` (совпадает с именем папки) и `description`. Оставляй `disable-model-invocation: true`, если скилл не должен срабатывать сам.
+2. Подними `version` в `plugins/lunstack/.claude-plugin/plugin.json` и `.claude-plugin/marketplace.json`, иначе установленные копии не обновятся.
 3. Проверь: `claude plugin validate .`
-4. Протестируй локально без пуша: `claude --plugin-dir plugins/pstack`.
+4. Протестируй локально без пуша: `claude --plugin-dir plugins/lunstack`.
 5. Запушь. Друзья запускают `/plugin marketplace update lunxon`.
 
 ## Если что-то не так
@@ -215,11 +215,11 @@ plugins/pstack/
 | Проблема | Что делать |
 | --- | --- |
 | `marketplace add` падает с ошибкой авторизации | Проверь, что репо открывается на GitHub и что работает `gh auth status` или SSH-ключ. |
-| Команды не появились | Перезапусти Claude Code после установки. В `/plugin` проверь, что `pstack` включён. |
-| `/tdd` запускает другой скилл | Имя занято другим скиллом. Используй `/pstack:tdd`. |
-| Скилл пишет, что Skill tool отказал | Так и задумано: скиллы pstack вызываются вручную. SessionStart-хук говорит Claude открыть файл напрямую. Если хук не сработал, начни новый чат. |
-| Слишком много токенов | Запусти `/setup-pstack` с меньшим бюджетом или поставь ролям `inherit-parent`. Используй `/lun-mode` для задач, где нужна строгость. |
+| Команды не появились | Перезапусти Claude Code после установки. В `/plugin` проверь, что `lunstack` включён. |
+| `/tdd` запускает другой скилл | Имя занято другим скиллом. Используй `/lunstack:tdd`. |
+| Скилл пишет, что Skill tool отказал | Так и задумано: скиллы lunstack вызываются вручную. SessionStart-хук говорит Claude открыть файл напрямую. Если хук не сработал, начни новый чат. |
+| Слишком много токенов | Запусти `/setup-lunstack` с меньшим бюджетом или поставь ролям `inherit-parent`. Используй `/lun-mode` для задач, где нужна строгость. |
 
 ## Благодарности
 
-Основано на [pstack](https://github.com/cursor/plugins/tree/main/pstack) для Cursor, портировано под Claude Code. MIT, см. [LICENSE](LICENSE).
+Основано на [lunstack](https://github.com/cursor/plugins/tree/main/pstack) для Cursor, портировано под Claude Code. MIT, см. [LICENSE](LICENSE).

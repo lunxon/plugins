@@ -8,8 +8,8 @@
   },
   "plugins": [
     {
-      "name": "pstack",
-      "source": "./plugins/pstack",
+      "name": "lunstack",
+      "source": "./plugins/lunstack",
       "description": "Rigorous agent workflows for Claude Code: lun-mode, playbooks, subagent panels, TDD, verification and engineering principles.",
       "version": "1.0.1",
       "category": "productivity"

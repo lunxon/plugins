@@ -14,7 +14,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` line in `~/.claude/rules/pstack-models.md`, by default `fable high`, `opus high`, and `inherit-parent`. A value `<model> <effort>` becomes the `Agent` params `model` and `effort`. An `inherit-parent` entry is the parent model, so omit `model` and spawn `general-purpose`. If the Agent tool rejects a value, drop the seat, keep at least two runners, and say so. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **lun-mode** skill.
+3. Pick the runners from the `arena runners` line in `~/.claude/rules/lunstack-models.md`, by default `fable high`, `opus high`, and `inherit-parent`. A value `<model> <effort>` becomes the `Agent` params `model` and `effort`. An `inherit-parent` entry is the parent model, so omit `model` and spawn `general-purpose`. If the Agent tool rejects a value, drop the seat, keep at least two runners, and say so. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **lun-mode** skill.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out
@@ -25,7 +25,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one `Explore` judge (its brief says not to edit files) from the `arena cross-judge pool` line in `~/.claude/rules/pstack-models.md`, by default `opus high`, `inherit-parent`. Every seat is Claude, so spawn the judge on a different model than the parent when the pool offers one, else on the parent model with a fresh context. An `inherit-parent` entry is the parent model. If the Agent tool rejects a value, use the next entry or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+After all Phase B candidates complete, spawn one `Explore` judge (its brief says not to edit files) from the `arena cross-judge pool` line in `~/.claude/rules/lunstack-models.md`, by default `opus high`, `inherit-parent`. Every seat is Claude, so spawn the judge on a different model than the parent when the pool offers one, else on the parent model with a fresh context. An `inherit-parent` entry is the parent model. If the Agent tool rejects a value, use the next entry or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
 
 ## Phase D: Pick a base
 
