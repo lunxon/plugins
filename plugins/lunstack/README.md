@@ -1,4 +1,4 @@
-# lunstack for Claude Code
+# lunstack
 
 **English** · [Русский](README.ru.md)
 
@@ -17,8 +17,6 @@ It is one plugin with 59 slash-command skills, 2 subagents and a short guide:
 
 ## Install
 
-You need read access to this private repo and working git credentials (for example `gh auth login`).
-
 In Claude Code:
 
 ```
@@ -35,7 +33,7 @@ claude plugin marketplace add lunxon/plugins
 claude plugin install lunstack@lunxon
 ```
 
-**Update:** `/plugin marketplace update lunxon`, then restart. To get updates automatically, set `GITHUB_TOKEN` in your environment, because the repo is private.
+**Update:** `/plugin marketplace update lunxon`, then restart. To update on every start, turn on auto-update for `lunxon` in `/plugin` → Marketplaces.
 
 **Uninstall:** `/plugin uninstall lunstack@lunxon`.
 
@@ -188,33 +186,28 @@ Most skills need nothing extra. Some steps use:
 
 ## Guide
 
-A longer walkthrough lives in [`plugins/lunstack/docs/guide`](plugins/lunstack/docs/guide/README.md): setup, lun-mode, understanding code, design, building, verifying and shipping, overnight runs, principles, customizing, and recipes.
+A longer walkthrough lives in [`docs/guide`](docs/guide/README.md): setup, lun-mode, understanding code, design, building, verifying and shipping, overnight runs, principles, customizing, and recipes.
 
-## Repository layout
+## Plugin layout
 
 ```
-.claude-plugin/marketplace.json   marketplace "lunxon"
-plugins/lunstack/
-  .claude-plugin/plugin.json      plugin manifest (name, version)
-  skills/<name>/SKILL.md          59 skills; some carry references/, playbooks/, scripts/
-  agents/                         lun-agent, comment-sicko
-  hooks/                          SessionStart hook that tells Claude where the plugin lives
-  docs/guide/                     user guide
+.claude-plugin/plugin.json      manifest (name, version)
+skills/<name>/SKILL.md          59 skills; some carry references/, playbooks/, scripts/
+agents/                         lun-agent, comment-sicko
+hooks/                          SessionStart hook that tells Claude where the plugin lives
+docs/guide/                     user guide
+CHANGELOG.md                    what changed in each version
 ```
 
 ## Changing lunstack
 
-1. Edit or add `plugins/lunstack/skills/<name>/SKILL.md`. Its frontmatter needs `name` (equal to the folder name) and `description`. Keep `disable-model-invocation: true` unless the skill should trigger on its own.
-2. Bump `version` in `plugins/lunstack/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, otherwise installed copies won't update.
-3. Check it: `claude plugin validate .`
-4. Test locally without pushing: `claude --plugin-dir plugins/lunstack`.
-5. Push. Friends run `/plugin marketplace update lunxon`.
+Add a skill with `node scripts/new-skill.mjs lunstack <name>` from the repo root, bump `version` in `.claude-plugin/plugin.json`, add a line to `CHANGELOG.md` and run `node scripts/validate.mjs`. The full workflow is in [CONTRIBUTING](../../CONTRIBUTING.md).
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| `marketplace add` fails with an auth error | Check that you can open the repo on GitHub and that `gh auth status` or your SSH key works. |
+| `marketplace add` fails | Check that `git` is installed and that you can reach github.com. |
 | Commands don't show up | Restart Claude Code after installing. Run `/plugin` to check that `lunstack` is enabled. |
 | `/tdd` runs a different skill | Another skill uses the name. Use `/lunstack:tdd`. |
 | A skill says "the Skill tool refused" | Expected: lunstack skills are user-invoked. The SessionStart hook tells Claude to open the file instead. Start a new chat if the hook didn't run. |
@@ -222,4 +215,4 @@ plugins/lunstack/
 
 ## Credits
 
-Based on [lunstack](https://github.com/cursor/plugins/tree/main/pstack) for Cursor, ported to Claude Code. MIT, see [LICENSE](LICENSE).
+Based on [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Cursor, ported to Claude Code. MIT, see [LICENSE](../../LICENSE).

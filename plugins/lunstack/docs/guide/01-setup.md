@@ -11,7 +11,7 @@ In Claude Code, run:
 /plugin install lunstack@lunxon
 ```
 
-Then restart Claude Code. The GitHub repo is private, so you need read access and working git credentials (`gh auth login`). To update later, run `/plugin marketplace update lunxon`.
+Then restart Claude Code. To update later, run `/plugin marketplace update lunxon`.
 
 Commands are `/name`, such as `/setup-lunstack`. `/lunstack:name` works too, and you need it only when another skill has the same name.
 

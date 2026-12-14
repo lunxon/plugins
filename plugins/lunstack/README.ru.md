@@ -1,4 +1,4 @@
-# lunstack для Claude Code
+# lunstack
 
 [English](README.md) · **Русский**
 
@@ -17,8 +17,6 @@
 
 ## Установка
 
-Нужен доступ на чтение к этому приватному репозиторию и рабочие git-креды (например, `gh auth login`).
-
 В Claude Code:
 
 ```
@@ -35,7 +33,7 @@ claude plugin marketplace add lunxon/plugins
 claude plugin install lunstack@lunxon
 ```
 
-**Обновление:** `/plugin marketplace update lunxon`, затем перезапуск. Чтобы обновления приходили сами, задай переменную окружения `GITHUB_TOKEN`: репозиторий приватный.
+**Обновление:** `/plugin marketplace update lunxon`, затем перезапуск. Чтобы обновляться при каждом запуске, включи auto-update для `lunxon` в `/plugin` → Marketplaces.
 
 **Удаление:** `/plugin uninstall lunstack@lunxon`.
 
@@ -188,33 +186,28 @@ claude plugin install lunstack@lunxon
 
 ## Гайд
 
-Подробный разбор лежит в [`plugins/lunstack/docs/guide`](plugins/lunstack/docs/guide/README.md) (на английском): настройка, lun-mode, понимание кода, дизайн, разработка, проверка и шиппинг, ночные прогоны, принципы, кастомизация и рецепты.
+Подробный разбор лежит в [`docs/guide`](docs/guide/README.md) (на английском): настройка, lun-mode, понимание кода, дизайн, разработка, проверка и шиппинг, ночные прогоны, принципы, кастомизация и рецепты.
 
-## Структура репозитория
+## Структура плагина
 
 ```
-.claude-plugin/marketplace.json   маркетплейс "lunxon"
-plugins/lunstack/
-  .claude-plugin/plugin.json      манифест плагина (имя, версия)
-  skills/<name>/SKILL.md          59 скиллов; у некоторых есть references/, playbooks/, scripts/
-  agents/                         lun-agent, comment-sicko
-  hooks/                          SessionStart-хук, который говорит Claude, где лежит плагин
-  docs/guide/                     гайд
+.claude-plugin/plugin.json      манифест (имя, версия)
+skills/<name>/SKILL.md          59 скиллов; у некоторых есть references/, playbooks/, scripts/
+agents/                         lun-agent, comment-sicko
+hooks/                          SessionStart-хук, который говорит Claude, где лежит плагин
+docs/guide/                     гайд
+CHANGELOG.md                    что менялось в каждой версии
 ```
 
 ## Как менять lunstack
 
-1. Правь или добавляй `plugins/lunstack/skills/<name>/SKILL.md`. Во frontmatter нужны `name` (совпадает с именем папки) и `description`. Оставляй `disable-model-invocation: true`, если скилл не должен срабатывать сам.
-2. Подними `version` в `plugins/lunstack/.claude-plugin/plugin.json` и `.claude-plugin/marketplace.json`, иначе установленные копии не обновятся.
-3. Проверь: `claude plugin validate .`
-4. Протестируй локально без пуша: `claude --plugin-dir plugins/lunstack`.
-5. Запушь. Друзья запускают `/plugin marketplace update lunxon`.
+Добавь скилл командой `node scripts/new-skill.mjs lunstack <name>` из корня репозитория, подними `version` в `.claude-plugin/plugin.json`, допиши строку в `CHANGELOG.md` и запусти `node scripts/validate.mjs`. Полный процесс описан в [CONTRIBUTING](../../CONTRIBUTING.md).
 
 ## Если что-то не так
 
 | Проблема | Что делать |
 | --- | --- |
-| `marketplace add` падает с ошибкой авторизации | Проверь, что репо открывается на GitHub и что работает `gh auth status` или SSH-ключ. |
+| `marketplace add` падает | Проверь, что установлен `git` и есть доступ к github.com. |
 | Команды не появились | Перезапусти Claude Code после установки. В `/plugin` проверь, что `lunstack` включён. |
 | `/tdd` запускает другой скилл | Имя занято другим скиллом. Используй `/lunstack:tdd`. |
 | Скилл пишет, что Skill tool отказал | Так и задумано: скиллы lunstack вызываются вручную. SessionStart-хук говорит Claude открыть файл напрямую. Если хук не сработал, начни новый чат. |
@@ -222,4 +215,4 @@ plugins/lunstack/
 
 ## Благодарности
 
-Основано на [lunstack](https://github.com/cursor/plugins/tree/main/pstack) для Cursor, портировано под Claude Code. MIT, см. [LICENSE](LICENSE).
+Основано на [pstack](https://github.com/cursor/plugins/tree/main/pstack) для Cursor, портировано под Claude Code. MIT, см. [LICENSE](../../LICENSE).
