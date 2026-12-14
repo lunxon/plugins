@@ -83,7 +83,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use `subagent_type: "lun-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/lun-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
+**Use `subagent_type: "pstack:lun-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/lun-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
 **Defaults for every `Agent` call.** File pointers not inlined context, a `general-purpose` or `lun-agent` type (`Explore` is for read-only work only), and an explicit model per role, Project workers included. `/setup-pstack` writes `~/.claude/rules/pstack-models.md`, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `general-purpose`, because `lun-agent` defaults to Opus 5.5. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`. If the rule has no `# defaults: 3` line, an older setup wrote it. Keep honoring its lines, and tell the user once per session to rerun `/setup-pstack`.
 

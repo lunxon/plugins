@@ -11,7 +11,7 @@
       "name": "pstack",
       "source": "./plugins/pstack",
       "description": "Rigorous agent workflows for Claude Code: lun-mode, playbooks, subagent panels, TDD, verification and engineering principles.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "productivity"
     }
   ]

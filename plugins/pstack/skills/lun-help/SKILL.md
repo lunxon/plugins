@@ -49,7 +49,7 @@ Other tools can read the skills, because they use the Agent Skills format. But m
 
 `/lun-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](../../docs/guide/02-lun-mode.md) has examples.
 
-`/lun-mode` attaches to one message and fades as the chat moves on. Claude Code has no Custom Modes, so start each new task with `/lun-mode`. Mid-chat, "new task" makes the mode match a fresh playbook. `/lun-mode` already uses `lun-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it with `subagent_type: "lun-agent"`.
+`/lun-mode` attaches to one message and fades as the chat moves on. Claude Code has no Custom Modes, so start each new task with `/lun-mode`. Mid-chat, "new task" makes the mode match a fresh playbook. `/lun-mode` already uses `lun-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it with `subagent_type: "pstack:lun-agent"`.
 
 ## Pick a skill
 
